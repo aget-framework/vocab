@@ -10,7 +10,7 @@
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:creator "AGET framework (github.com/aget-framework)" ;
     dcterms:issued "2026-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
-    dcterms:modified "2026-09-25"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    dcterms:modified "2026-10-05"^^<http://www.w3.org/2001/XMLSchema#date> ;
     vann:preferredNamespacePrefix "aget" ;
     vann:preferredNamespaceUri "https://w3id.org/aget/vocab#" ;
     dcterms:provenance "aget-publish-engine; emission-rule v2"@en .
@@ -261,5 +261,24 @@ aget:Reflexive_Validation_Methodology a skos:Concept ;
     skos:example "A vocabulary was expanded with concepts describing validation, and its own validators were then run over the result. The defects that surfaced were in the validators' coverage rather than in the new concepts — a gap that expansions into unrelated domains had never exposed."@en ;
     skos:related aget:Ontology_CI_Gate ;
     skos:related aget:Reciprocal_Link_Validator ;
+    skos:topConceptOf <https://w3id.org/aget/vocab> ;
+    skos:inScheme <https://w3id.org/aget/vocab> .
+
+aget:Weekly_Release_Train a skos:Concept ;
+    skos:prefLabel "Weekly Release Train"@en ;
+    skos:altLabel "Weekly Train"@en ;
+    skos:definition "A Weekly_Release_Train is a Release_Cadence that ships a release every weekend with whatever content has met its own definition of done."@en ;
+    skos:example "A framework ships a patch release on Saturday with the changes that are finished, while a larger feature that is not yet done keeps its planned version for a later train."@en ;
+    skos:related aget:Fleet_Migration_Kit ;
+    skos:topConceptOf <https://w3id.org/aget/vocab> ;
+    skos:inScheme <https://w3id.org/aget/vocab> .
+
+aget:Fleet_Migration_Kit a skos:Concept ;
+    skos:prefLabel "Fleet Migration Kit"@en ;
+    skos:altLabel "Migration Kit"@en ;
+    skos:definition "A Fleet_Migration_Kit is a Release_Toolkit that a fleet's supervising agent copies from a framework release and runs, batch by batch, to migrate the fleet's agents to that release."@en ;
+    skos:example "A supervising agent copies the kit from the core repository at the release tag and migrates its fleet's agents in small batches, checking each agent's tests before starting the next batch."@en ;
+    skos:related aget:Agent_Fleet ;
+    skos:related aget:Weekly_Release_Train ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .

@@ -24,7 +24,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 </style></head><body><main>
 <header><h1>AGET Framework Vocabulary</h1>
 <p>Published concepts from the AGET framework — configuration and lifecycle management for CLI-based human-AI collaborative coding agents.</p>
-<p>24 published terms · Namespace <code>https://w3id.org/aget/vocab#</code></p></header>
+<p>26 published terms · Namespace <code>https://w3id.org/aget/vocab#</code></p></header>
 <nav aria-label='Terms'><ul>
 <li><a href='#Agent_Capability'>Agent Capability</a> <span class='alt'>(Capability Artifact)</span></li>
 <li><a href='#Agent_Fleet'>Agent Fleet</a> <span class='alt'>(Fleet)</span></li>
@@ -37,6 +37,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <li><a href='#Executable_Knowledge_Ontology'>Executable Knowledge Ontology</a> <span class='alt'>(EKO)</span></li>
 <li><a href='#Fail_Stop_Behavior'>Fail-Stop Behavior</a> <span class='alt'>(Fail-Stop Processor, Fail-Stop Failure Mode)</span></li>
 <li><a href='#Failure_Detector'>Failure Detector</a> <span class='alt'>(Unreliable Failure Detector, Crash Detector)</span></li>
+<li><a href='#Fleet_Migration_Kit'>Fleet Migration Kit</a> <span class='alt'>(Migration Kit)</span></li>
 <li><a href='#Forward_Only_Link_Defect'>Forward-Only Link Defect</a> <span class='alt'>(Asymmetric Reciprocity Defect, Lane-1 / Lane-2 Reciprocity Defect)</span></li>
 <li><a href='#Initialization_Protocol'>Initialization Protocol</a> <span class='alt'>(Wake-Up Protocol, Session Initialization)</span></li>
 <li><a href='#Learning_Document'>Learning Document</a> <span class='alt'>(L-doc, Lesson-Learned Document)</span></li>
@@ -50,6 +51,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <li><a href='#Software_Specification'>Software Specification</a></li>
 <li><a href='#Termination_Protocol'>Termination Protocol</a> <span class='alt'>(Wind-Down Protocol, Session Closure Protocol)</span></li>
 <li><a href='#Verification_Test'>Verification Test</a> <span class='alt'>(V-Test)</span></li>
+<li><a href='#Weekly_Release_Train'>Weekly Release Train</a> <span class='alt'>(Weekly Train)</span></li>
 </ul></nav>
 <section id='Agent_Capability'><h2>Agent Capability</h2>
 <p class='also'>Also called: Capability Artifact</p>
@@ -129,6 +131,13 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p><em>Example:</em> Heartbeat-based liveness checking is inherently unreliable: a timeout cannot separate a crashed process from a slow one. Any liveness claim therefore carries a false-positive rate, and an escalation policy has to handle that rate rather than assume it away.</p>
 <p class='meta'>Related: <a href='#Fail_Stop_Behavior'>Fail-Stop Behavior</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Failure_Detector</code></p>
+</section>
+<section id='Fleet_Migration_Kit'><h2>Fleet Migration Kit</h2>
+<p class='also'>Also called: Migration Kit</p>
+<p class='def'>A Fleet_Migration_Kit is a Release_Toolkit that a fleet&#x27;s supervising agent copies from a framework release and runs, batch by batch, to migrate the fleet&#x27;s agents to that release.</p>
+<p><em>Example:</em> A supervising agent copies the kit from the core repository at the release tag and migrates its fleet&#x27;s agents in small batches, checking each agent&#x27;s tests before starting the next batch.</p>
+<p class='meta'>Related: <a href='#Agent_Fleet'>Agent Fleet</a>, <a href='#Weekly_Release_Train'>Weekly Release Train</a></p>
+<p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Fleet_Migration_Kit</code></p>
 </section>
 <section id='Forward_Only_Link_Defect'><h2>Forward-Only Link Defect</h2>
 <p class='also'>Also called: Asymmetric Reciprocity Defect, Lane-1 / Lane-2 Reciprocity Defect</p>
@@ -222,5 +231,12 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p><em>Example:</em> A release gate requires each advertised capability to pass its verification test — an executable command whose output confirms the artifact exists and behaves as claimed — before the release tag is created.</p>
 <p class='meta'><a href='https://www.gabormelli.com/RKB/Verification_Test'>Longer article on GM-RKB →</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Verification_Test</code></p>
+</section>
+<section id='Weekly_Release_Train'><h2>Weekly Release Train</h2>
+<p class='also'>Also called: Weekly Train</p>
+<p class='def'>A Weekly_Release_Train is a Release_Cadence that ships a release every weekend with whatever content has met its own definition of done.</p>
+<p><em>Example:</em> A framework ships a patch release on Saturday with the changes that are finished, while a larger feature that is not yet done keeps its planned version for a later train.</p>
+<p class='meta'>Related: <a href='#Fleet_Migration_Kit'>Fleet Migration Kit</a></p>
+<p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Weekly_Release_Train</code></p>
 </section>
 <footer><p>Machine-readable: <a href='vocab.ttl'>Turtle</a> · <a href='vocab.jsonld'>JSON-LD</a> · License: <a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></p><p>Published from the <a href='https://github.com/aget-framework'>AGET framework</a>.</p></footer></main></body></html>

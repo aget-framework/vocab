@@ -27,7 +27,7 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date"
       },
       "dcterms:modified": {
-        "@value": "2026-09-25",
+        "@value": "2026-10-05",
         "@type": "http://www.w3.org/2001/XMLSchema#date"
       },
       "vann:preferredNamespacePrefix": "aget",
@@ -927,6 +927,75 @@
         },
         {
           "@id": "aget:Reciprocal_Link_Validator"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/aget/vocab"
+      }
+    },
+    {
+      "@id": "aget:Weekly_Release_Train",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "Weekly Release Train",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "A Weekly_Release_Train is a Release_Cadence that ships a release every weekend with whatever content has met its own definition of done.",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "https://w3id.org/aget/vocab"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "Weekly Train",
+          "@language": "en"
+        }
+      ],
+      "skos:example": {
+        "@value": "A framework ships a patch release on Saturday with the changes that are finished, while a larger feature that is not yet done keeps its planned version for a later train.",
+        "@language": "en"
+      },
+      "skos:related": [
+        {
+          "@id": "aget:Fleet_Migration_Kit"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/aget/vocab"
+      }
+    },
+    {
+      "@id": "aget:Fleet_Migration_Kit",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "Fleet Migration Kit",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "A Fleet_Migration_Kit is a Release_Toolkit that a fleet's supervising agent copies from a framework release and runs, batch by batch, to migrate the fleet's agents to that release.",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "https://w3id.org/aget/vocab"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "Migration Kit",
+          "@language": "en"
+        }
+      ],
+      "skos:example": {
+        "@value": "A supervising agent copies the kit from the core repository at the release tag and migrates its fleet's agents in small batches, checking each agent's tests before starting the next batch.",
+        "@language": "en"
+      },
+      "skos:related": [
+        {
+          "@id": "aget:Agent_Fleet"
+        },
+        {
+          "@id": "aget:Weekly_Release_Train"
         }
       ],
       "skos:topConceptOf": {
