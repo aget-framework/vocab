@@ -24,7 +24,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 </style></head><body><main>
 <header><h1>AGET Framework Vocabulary</h1>
 <p>Published concepts from the AGET framework — configuration and lifecycle management for CLI-based human-AI collaborative coding agents.</p>
-<p>26 published terms · Namespace <code>https://w3id.org/aget/vocab#</code></p></header>
+<p>28 published terms · Namespace <code>https://w3id.org/aget/vocab#</code></p></header>
 <nav aria-label='Terms'><ul>
 <li><a href='#Agent_Capability'>Agent Capability</a> <span class='alt'>(Capability Artifact)</span></li>
 <li><a href='#Agent_Fleet'>Agent Fleet</a> <span class='alt'>(Fleet)</span></li>
@@ -42,8 +42,10 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <li><a href='#Initialization_Protocol'>Initialization Protocol</a> <span class='alt'>(Wake-Up Protocol, Session Initialization)</span></li>
 <li><a href='#Learning_Document'>Learning Document</a> <span class='alt'>(L-doc, Lesson-Learned Document)</span></li>
 <li><a href='#Ontology_CI_Gate'>Ontology CI Gate</a> <span class='alt'>(Continuous Validation Gate, Pre-Merge Ontology Check)</span></li>
+<li><a href='#Receiver_Receipt'>Receiver Receipt</a> <span class='alt'>(Receiver-Authored Release Receipt)</span></li>
 <li><a href='#Reciprocal_Link_Validator'>Reciprocal Link Validator</a> <span class='alt'>(Symmetric-Link Checker, Three-Lane Reciprocity Validator)</span></li>
 <li><a href='#Reflexive_Validation_Methodology'>Reflexive Validation Methodology</a> <span class='alt'>(Self-Test Vocabulary Pattern, Tool-As-Own-Subject)</span></li>
+<li><a href='#Session_Document'>Session Document</a></li>
 <li><a href='#Session_Protocol'>Session Protocol</a></li>
 <li><a href='#Slash_Command'>Slash Command</a></li>
 <li><a href='#Software_Hook'>Software Hook</a> <span class='alt'>(Hook)</span></li>
@@ -136,7 +138,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p class='also'>Also called: Migration Kit</p>
 <p class='def'>A Fleet_Migration_Kit is a Release_Toolkit that a fleet&#x27;s supervising agent copies from a framework release and runs, batch by batch, to migrate the fleet&#x27;s agents to that release.</p>
 <p><em>Example:</em> A supervising agent copies the kit from the core repository at the release tag and migrates its fleet&#x27;s agents in small batches, checking each agent&#x27;s tests before starting the next batch.</p>
-<p class='meta'>Related: <a href='#Agent_Fleet'>Agent Fleet</a>, <a href='#Weekly_Release_Train'>Weekly Release Train</a></p>
+<p class='meta'>Related: <a href='#Agent_Fleet'>Agent Fleet</a>, <a href='#Weekly_Release_Train'>Weekly Release Train</a>, <a href='#Receiver_Receipt'>Receiver Receipt</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Fleet_Migration_Kit</code></p>
 </section>
 <section id='Forward_Only_Link_Defect'><h2>Forward-Only Link Defect</h2>
@@ -150,7 +152,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p class='also'>Also called: Wake-Up Protocol, Session Initialization</p>
 <p class='def'>A defined startup ritual that loads an agent&#x27;s identity, version, governing constraints, and pending work into operating context before substantive work begins. Ensures each operating interval starts from verified state rather than assumptions; the counterpart termination protocol performs structured closure and handoff.</p>
 <p><em>Example:</em> On &quot;wake up&quot;, an agent runs its initialization protocol: read identity and version, verify governance is loaded, list active work, report readiness.</p>
-<p class='meta'>Related: <a href='#Software_Session'>Software Session</a></p>
+<p class='meta'>Related: <a href='#Software_Session'>Software Session</a>, <a href='#Session_Document'>Session Document</a></p>
 <p class='meta'><a href='https://www.gabormelli.com/RKB/Initialization_Protocol'>Longer article on GM-RKB →</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Initialization_Protocol</code></p>
 </section>
@@ -169,6 +171,13 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p class='meta'>Related: <a href='#Reciprocal_Link_Validator'>Reciprocal Link Validator</a>, <a href='#Author_Asserted_Cleanliness_Anti_Pattern'>Author-Asserted Cleanliness Anti-Pattern</a>, <a href='#Reflexive_Validation_Methodology'>Reflexive Validation Methodology</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Ontology_CI_Gate</code></p>
 </section>
+<section id='Receiver_Receipt'><h2>Receiver Receipt</h2>
+<p class='also'>Also called: Receiver-Authored Release Receipt</p>
+<p class='def'>A Receiver Receipt is a receipt authored by a receiving Aget at its own source revision and bound to the published release&#x27;s tag-peeled source revisions, recording the applicable installation and verification evidence and exactly one terminal upgrade outcome.</p>
+<p><em>Example:</em> A receiver records CANNOT-RUN when a required validation cannot be executed, identifies its source revision, and returns the receipt. The operator holds expansion until the missing evidence is resolved.</p>
+<p class='meta'>Related: <a href='#Fleet_Migration_Kit'>Fleet Migration Kit</a>, <a href='#Verification_Test'>Verification Test</a></p>
+<p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Receiver_Receipt</code></p>
+</section>
 <section id='Reciprocal_Link_Validator'><h2>Reciprocal Link Validator</h2>
 <p class='also'>Also called: Symmetric-Link Checker, Three-Lane Reciprocity Validator</p>
 <p class='def'>A validator that checks whether the associative and hierarchical links in a concept scheme are declared symmetrically: that every concept named as related by another names it in return, and that every broader link has a matching narrower link on the parent it points to. It exists to catch the dominant failure mode of vocabularies maintained by addition, where a new concept is linked forward to existing ones and the corresponding edits to those existing ones are never made.</p>
@@ -182,6 +191,12 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p><em>Example:</em> A vocabulary was expanded with concepts describing validation, and its own validators were then run over the result. The defects that surfaced were in the validators&#x27; coverage rather than in the new concepts — a gap that expansions into unrelated domains had never exposed.</p>
 <p class='meta'>Related: <a href='#Ontology_CI_Gate'>Ontology CI Gate</a>, <a href='#Reciprocal_Link_Validator'>Reciprocal Link Validator</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Reflexive_Validation_Methodology</code></p>
+</section>
+<section id='Session_Document'><h2>Session Document</h2>
+<p class='def'>A Session Document is a process document that records a work session&#x27;s state, its pending work, and handoff context for continuity in a later session.</p>
+<p><em>Example:</em> During wind-down, a session document records a pending review and its plan reference. The next agent reads the document and consults the plan.</p>
+<p class='meta'>Related: <a href='#Software_Session'>Software Session</a>, <a href='#Initialization_Protocol'>Initialization Protocol</a>, <a href='#Termination_Protocol'>Termination Protocol</a></p>
+<p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Session_Document</code></p>
 </section>
 <section id='Session_Protocol'><h2>Session Protocol</h2>
 <p class='def'>A defined, repeatable procedure governing a phase of a software session&#x27;s lifecycle — initialization, checkpointing, health verification, or termination — so that session state transitions are performed by rule rather than improvisation.</p>
@@ -208,7 +223,7 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p class='also'>Also called: Agent Session, Work Session</p>
 <p class='def'>A bounded interval of interactive or autonomous software operation with a defined start and end, its own working context, and lifecycle protocols that establish and wind down that context. For collaborative agents, the session is the unit within which context is loaded, work is performed, and durable artifacts are handed off.</p>
 <p><em>Example:</em> An agent session opens with an initialization protocol that loads identity and pending work, and closes by writing a handoff file for the next session.</p>
-<p class='meta'>Related: <a href='#Initialization_Protocol'>Initialization Protocol</a>, <a href='#Learning_Document'>Learning Document</a></p>
+<p class='meta'>Related: <a href='#Initialization_Protocol'>Initialization Protocol</a>, <a href='#Learning_Document'>Learning Document</a>, <a href='#Session_Document'>Session Document</a></p>
 <p class='meta'><a href='https://www.gabormelli.com/RKB/Software_Session'>Longer article on GM-RKB →</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Software_Session</code></p>
 </section>
@@ -222,13 +237,14 @@ footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);margin
 <p class='also'>Also called: Wind-Down Protocol, Session Closure Protocol</p>
 <p class='def'>A defined closure ritual that ends an agent&#x27;s operating interval in a recoverable state: verifying health, capturing pending work, recording session artifacts, and preparing handoff context so the next interval can resume without loss. The counterpart of an initialization protocol.</p>
 <p><em>Example:</em> On &quot;wind down&quot;, an agent checks for uncommitted changes and open plans, writes a session summary with handoff notes, and reports what the next session should pick up.</p>
-<p class='meta'>Related: <a href='#Initialization_Protocol'>Initialization Protocol</a>, <a href='#Software_Session'>Software Session</a></p>
+<p class='meta'>Related: <a href='#Initialization_Protocol'>Initialization Protocol</a>, <a href='#Software_Session'>Software Session</a>, <a href='#Session_Document'>Session Document</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Termination_Protocol</code></p>
 </section>
 <section id='Verification_Test'><h2>Verification Test</h2>
 <p class='also'>Also called: V-Test</p>
 <p class='def'>An executable check paired with a requirement or deliverable that returns pass or fail, distinguishing verified completion from declared completion. Verification tests gate stage boundaries: work is complete when its test passes, not when its author asserts completion.</p>
 <p><em>Example:</em> A release gate requires each advertised capability to pass its verification test — an executable command whose output confirms the artifact exists and behaves as claimed — before the release tag is created.</p>
+<p class='meta'>Related: <a href='#Receiver_Receipt'>Receiver Receipt</a></p>
 <p class='meta'><a href='https://www.gabormelli.com/RKB/Verification_Test'>Longer article on GM-RKB →</a></p>
 <p class='uri'>Permanent address: <code>https://w3id.org/aget/vocab#Verification_Test</code></p>
 </section>

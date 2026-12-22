@@ -10,7 +10,7 @@
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:creator "AGET framework (github.com/aget-framework)" ;
     dcterms:issued "2026-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
-    dcterms:modified "2026-10-05"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    dcterms:modified "2026-12-22"^^<http://www.w3.org/2001/XMLSchema#date> ;
     vann:preferredNamespacePrefix "aget" ;
     vann:preferredNamespaceUri "https://w3id.org/aget/vocab#" ;
     dcterms:provenance "aget-publish-engine; emission-rule v2"@en .
@@ -44,6 +44,7 @@ aget:Software_Session a skos:Concept ;
     skos:example "An agent session opens with an initialization protocol that loads identity and pending work, and closes by writing a handoff file for the next session."@en ;
     skos:related aget:Initialization_Protocol ;
     skos:related aget:Learning_Document ;
+    skos:related aget:Session_Document ;
     foaf:isPrimaryTopicOf <https://www.gabormelli.com/RKB/Software_Session> ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .
@@ -55,6 +56,7 @@ aget:Initialization_Protocol a skos:Concept ;
     skos:definition "A defined startup ritual that loads an agent's identity, version, governing constraints, and pending work into operating context before substantive work begins. Ensures each operating interval starts from verified state rather than assumptions; the counterpart termination protocol performs structured closure and handoff."@en ;
     skos:example "On \"wake up\", an agent runs its initialization protocol: read identity and version, verify governance is loaded, list active work, report readiness."@en ;
     skos:related aget:Software_Session ;
+    skos:related aget:Session_Document ;
     foaf:isPrimaryTopicOf <https://www.gabormelli.com/RKB/Initialization_Protocol> ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .
@@ -64,6 +66,7 @@ aget:Verification_Test a skos:Concept ;
     skos:altLabel "V-Test"@en ;
     skos:definition "An executable check paired with a requirement or deliverable that returns pass or fail, distinguishing verified completion from declared completion. Verification tests gate stage boundaries: work is complete when its test passes, not when its author asserts completion."@en ;
     skos:example "A release gate requires each advertised capability to pass its verification test — an executable command whose output confirms the artifact exists and behaves as claimed — before the release tag is created."@en ;
+    skos:related aget:Receiver_Receipt ;
     foaf:isPrimaryTopicOf <https://www.gabormelli.com/RKB/Verification_Test> ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .
@@ -88,6 +91,7 @@ aget:Termination_Protocol a skos:Concept ;
     skos:example "On \"wind down\", an agent checks for uncommitted changes and open plans, writes a session summary with handoff notes, and reports what the next session should pick up."@en ;
     skos:related aget:Initialization_Protocol ;
     skos:related aget:Software_Session ;
+    skos:related aget:Session_Document ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .
 
@@ -280,5 +284,26 @@ aget:Fleet_Migration_Kit a skos:Concept ;
     skos:example "A supervising agent copies the kit from the core repository at the release tag and migrates its fleet's agents in small batches, checking each agent's tests before starting the next batch."@en ;
     skos:related aget:Agent_Fleet ;
     skos:related aget:Weekly_Release_Train ;
+    skos:related aget:Receiver_Receipt ;
+    skos:topConceptOf <https://w3id.org/aget/vocab> ;
+    skos:inScheme <https://w3id.org/aget/vocab> .
+
+aget:Session_Document a skos:Concept ;
+    skos:prefLabel "Session Document"@en ;
+    skos:definition "A Session Document is a process document that records a work session's state, its pending work, and handoff context for continuity in a later session."@en ;
+    skos:example "During wind-down, a session document records a pending review and its plan reference. The next agent reads the document and consults the plan."@en ;
+    skos:related aget:Software_Session ;
+    skos:related aget:Initialization_Protocol ;
+    skos:related aget:Termination_Protocol ;
+    skos:topConceptOf <https://w3id.org/aget/vocab> ;
+    skos:inScheme <https://w3id.org/aget/vocab> .
+
+aget:Receiver_Receipt a skos:Concept ;
+    skos:prefLabel "Receiver Receipt"@en ;
+    skos:altLabel "Receiver-Authored Release Receipt"@en ;
+    skos:definition "A Receiver Receipt is a receipt authored by a receiving Aget at its own source revision and bound to the published release's tag-peeled source revisions, recording the applicable installation and verification evidence and exactly one terminal upgrade outcome."@en ;
+    skos:example "A receiver records CANNOT-RUN when a required validation cannot be executed, identifies its source revision, and returns the receipt. The operator holds expansion until the missing evidence is resolved."@en ;
+    skos:related aget:Fleet_Migration_Kit ;
+    skos:related aget:Verification_Test ;
     skos:topConceptOf <https://w3id.org/aget/vocab> ;
     skos:inScheme <https://w3id.org/aget/vocab> .

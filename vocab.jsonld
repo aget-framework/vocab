@@ -27,7 +27,7 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date"
       },
       "dcterms:modified": {
-        "@value": "2026-10-05",
+        "@value": "2026-12-22",
         "@type": "http://www.w3.org/2001/XMLSchema#date"
       },
       "vann:preferredNamespacePrefix": "aget",
@@ -147,6 +147,9 @@
         },
         {
           "@id": "aget:Learning_Document"
+        },
+        {
+          "@id": "aget:Session_Document"
         }
       ],
       "foaf:isPrimaryTopicOf": {
@@ -187,6 +190,9 @@
       "skos:related": [
         {
           "@id": "aget:Software_Session"
+        },
+        {
+          "@id": "aget:Session_Document"
         }
       ],
       "foaf:isPrimaryTopicOf": {
@@ -220,6 +226,11 @@
         "@value": "A release gate requires each advertised capability to pass its verification test \u2014 an executable command whose output confirms the artifact exists and behaves as claimed \u2014 before the release tag is created.",
         "@language": "en"
       },
+      "skos:related": [
+        {
+          "@id": "aget:Receiver_Receipt"
+        }
+      ],
       "foaf:isPrimaryTopicOf": {
         "@id": "https://www.gabormelli.com/RKB/Verification_Test"
       },
@@ -305,6 +316,9 @@
         },
         {
           "@id": "aget:Software_Session"
+        },
+        {
+          "@id": "aget:Session_Document"
         }
       ],
       "skos:topConceptOf": {
@@ -996,6 +1010,78 @@
         },
         {
           "@id": "aget:Weekly_Release_Train"
+        },
+        {
+          "@id": "aget:Receiver_Receipt"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/aget/vocab"
+      }
+    },
+    {
+      "@id": "aget:Session_Document",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "Session Document",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "A Session Document is a process document that records a work session's state, its pending work, and handoff context for continuity in a later session.",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "https://w3id.org/aget/vocab"
+      },
+      "skos:example": {
+        "@value": "During wind-down, a session document records a pending review and its plan reference. The next agent reads the document and consults the plan.",
+        "@language": "en"
+      },
+      "skos:related": [
+        {
+          "@id": "aget:Software_Session"
+        },
+        {
+          "@id": "aget:Initialization_Protocol"
+        },
+        {
+          "@id": "aget:Termination_Protocol"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/aget/vocab"
+      }
+    },
+    {
+      "@id": "aget:Receiver_Receipt",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "Receiver Receipt",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "A Receiver Receipt is a receipt authored by a receiving Aget at its own source revision and bound to the published release's tag-peeled source revisions, recording the applicable installation and verification evidence and exactly one terminal upgrade outcome.",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "https://w3id.org/aget/vocab"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "Receiver-Authored Release Receipt",
+          "@language": "en"
+        }
+      ],
+      "skos:example": {
+        "@value": "A receiver records CANNOT-RUN when a required validation cannot be executed, identifies its source revision, and returns the receipt. The operator holds expansion until the missing evidence is resolved.",
+        "@language": "en"
+      },
+      "skos:related": [
+        {
+          "@id": "aget:Fleet_Migration_Kit"
+        },
+        {
+          "@id": "aget:Verification_Test"
         }
       ],
       "skos:topConceptOf": {
